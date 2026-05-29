@@ -1,0 +1,8 @@
+Es fundamental que las comunidades y iniciativas ciudadanas puedan desarrollar 
+herramientas tecnológicas propias con tecnologías abiertas como Node.js porque 
+esto les permite tener autonomía digital, reducir dependencia de plataformas 
+privadas y adaptar las soluciones a sus necesidades reales. Node.js, al ser de 
+código abierto, gratuito y con una gran comunidad, facilita el aprendizaje y la 
+colaboración. Además, al usar JavaScript en frontend y backend, se simplifica 
+el desarrollo. Esto promueve la innovación local, la soberanía tecnológica y la 
+construcción de soluciones más inclusivas y sostenibles para la sociedad.
