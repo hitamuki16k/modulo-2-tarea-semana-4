@@ -1,0 +1,107 @@
+<%- include('partials/header', { title: 'Editar Mod' }) %>
+
+<div class="container" style="max-width: 800px; margin: 60px auto 40px;">
+  
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-success">
+    <div class="d-flex align-items-center">
+      <img src="/img/mango.png" alt="Mango Logo" class="me-3" style="max-width: 50px; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.5));">
+      <h2 class="mb-0 text-mango">Editar Mod</h2>
+    </div>
+    <a href="/admin" class="mango-btn text-decoration-none p-2">Volver al Panel</a>
+  </div>
+
+  <!-- Mensajes -->
+  <% if (mensaje) { %>
+    <div class="alert alert-<%= typeof tipoMensaje !== 'undefined' ? tipoMensaje : 'info' %> alert-dismissible fade show fw-bold text-black border-3 border-dark" role="alert" style="background-color: var(--mango-yellow);">
+      <%= mensaje %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
+  <!-- Imágenes actuales -->
+  <% if (mod.imagenes && mod.imagenes.length > 0) { %>
+    <div class="mb-4">
+      <h5 class="text-mango fw-bold mb-3">Imágenes actuales</h5>
+      <div class="d-flex gap-3 flex-wrap">
+        <% mod.imagenes.forEach((img, i) => { %>
+          <div class="position-relative" style="width: 180px; height: 130px; border: 3px solid var(--mango-yellow); border-radius: 12px; overflow: hidden;">
+            <img src="<%= img %>" alt="Imagen <%= i+1 %>" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- Formulario de Edición -->
+  <form action="/admin/edit/<%= mod._id %>" method="POST" enctype="multipart/form-data">
+    <div class="row g-3">
+      <div class="col-md-6 text-start">
+        <label for="nombre" class="form-label fw-bold text-mango">Nombre del mod</label>
+        <input type="text" class="form-control mango-input w-100" id="nombre" name="nombre" value="<%= mod.nombre %>" required maxlength="100">
+      </div>
+      <div class="col-md-6 text-start">
+        <label for="autor" class="form-label fw-bold text-mango">Autor del mod</label>
+        <input type="text" class="form-control mango-input w-100" id="autor" name="autor" value="<%= mod.autor %>" required maxlength="100">
+      </div>
+      <div class="col-md-6 text-start">
+        <label for="categoria" class="form-label fw-bold text-mango">Categoría</label>
+        <select class="form-select mango-select w-100" id="categoria" name="categoria" required>
+          <option value="Skin" <%= mod.categoria === 'Skin' ? 'selected' : '' %>>Skin</option>
+          <option value="Vehículos" <%= mod.categoria === 'Vehículos' ? 'selected' : '' %>>Vehículos</option>
+          <option value="Armas" <%= mod.categoria === 'Armas' ? 'selected' : '' %>>Armas</option>
+          <option value="Mapas" <%= mod.categoria === 'Mapas' ? 'selected' : '' %>>Mapas</option>
+        </select>
+      </div>
+      <div class="col-md-6 text-start">
+        <label for="url" class="form-label fw-bold text-mango">URL (opcional)</label>
+        <input type="url" class="form-control mango-input w-100" id="url" name="url" value="<%= mod.url || '' %>">
+      </div>
+      <div class="col-12 text-start">
+        <label for="descripcion" class="form-label fw-bold text-mango">Descripción</label>
+        <textarea class="form-control mango-input w-100" id="descripcion" name="descripcion" rows="3" maxlength="500"><%= mod.descripcion || '' %></textarea>
+      </div>
+      <div class="col-12 text-start mt-3">
+        <label class="form-label fw-bold text-mango border-bottom border-success pb-1 mb-3 d-block">Reemplazar Imágenes del Mod (opcional)</label>
+        <div class="form-text text-white-50 mb-3 mt-0">Si seleccionas nuevas imágenes, las anteriores serán reemplazadas en su totalidad.</div>
+        
+        <!-- Imagen 1 (Portada) -->
+        <div class="mb-3 p-3 border border-2 border-warning rounded" style="background-color: rgba(0,0,0,0.2);">
+          <label for="imagen1" class="form-label fw-bold text-warning mb-1">
+            <i class="bi bi-star-fill"></i> Imagen 1 (Portada Principal)
+          </label>
+          <div class="form-text text-white-50 mb-2 mt-0">Esta será la imagen que representará tu mod en las tarjetas.</div>
+          <input type="file" class="form-control mango-input w-100" id="imagen1" name="imagen1" accept="image/*">
+        </div>
+
+        <!-- Imagen 2 -->
+        <div class="mb-3">
+          <label for="imagen2" class="form-label fw-bold text-mango">Imagen 2</label>
+          <input type="file" class="form-control mango-input w-100" id="imagen2" name="imagen2" accept="image/*">
+        </div>
+
+        <!-- Imagen 3 -->
+        <div class="mb-3">
+          <label for="imagen3" class="form-label fw-bold text-mango">Imagen 3</label>
+          <input type="file" class="form-control mango-input w-100" id="imagen3" name="imagen3" accept="image/*">
+        </div>
+        
+        <div class="form-text text-white-50 text-end"><small>(Máx 5MB por imagen)</small></div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between mt-4 pt-3 border-top border-secondary">
+      <a href="/admin" class="mango-btn text-decoration-none" style="background-color: var(--dark-bg); color: var(--mango-yellow) !important; border-color: var(--mango-yellow);">
+        Cancelar
+      </a>
+      <button type="submit" class="mango-btn" style="background-color: var(--mango-green);">
+        Guardar Cambios
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

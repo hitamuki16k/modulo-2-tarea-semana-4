@@ -1,0 +1,179 @@
+<%- include('partials/header', { title: mod.nombre + ' - Mango Mods' }) %>
+
+<style>
+  .detail-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: var(--mango-yellow);
+    border: 4px solid black;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 0 black;
+    color: black;
+  }
+  .mod-header {
+    border-bottom: 3px solid black;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  .mod-title {
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+  .mod-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+  .mod-badge {
+    background-color: var(--mango-green);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+  }
+  .carousel-inner {
+    border: 4px solid black;
+    border-radius: 12px;
+    background-color: #c8e6c9;
+  }
+  .carousel-item img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: rgba(0,0,0,0.1);
+  }
+  .mod-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin: 30px 0;
+    white-space: pre-wrap;
+    background-color: rgba(255,255,255,0.4);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(0,0,0,0.1);
+  }
+  .download-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    padding: 15px;
+    background-color: var(--mango-green);
+    color: white;
+    text-decoration: none;
+    border: 3px solid black;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 0 black;
+  }
+  .download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 black;
+    color: white;
+    background-color: #1e5a17;
+  }
+  .download-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 black;
+  }
+</style>
+
+<!-- Top Bar -->
+<div class="d-flex justify-content-between align-items-center px-4 py-3" style="max-width: 1300px; margin: 0 auto;">
+  <a href="/" class="mango-btn text-decoration-none px-4 py-2" style="background-color: var(--dark-bg); color: var(--mango-yellow) !important; border-color: var(--mango-yellow);">
+    <i class="bi bi-arrow-left"></i> Volver al Inicio
+  </a>
+  <div class="d-flex align-items-center">
+    <h2 class="mb-0 text-mango fw-bold me-3 d-none d-sm-block">Mango Mods</h2>
+    <img src="/img/mango.png" alt="Mango Logo" style="max-width: 40px; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5));">
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="detail-container">
+    
+    <!-- Encabezado -->
+    <div class="mod-header">
+      <h1 class="mod-title"><%= mod.nombre %></h1>
+      <div class="mod-meta">
+        <span class="mod-badge"><%= mod.categoria %></span>
+        <span><i class="bi bi-person-circle"></i> Subido por: <strong><%= mod.creador ? mod.creador.usuario : 'Desconocido' %></strong></span>
+        <span><i class="bi bi-calendar3"></i> <%= mod.fechaRegistro ? new Date(mod.fechaRegistro).toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' }) : '' %></span>
+      </div>
+      <% if (mod.autor && mod.autor !== (mod.creador ? mod.creador.usuario : '')) { %>
+        <div class="mt-2 text-muted fw-bold">
+          <i class="bi bi-vector-pen"></i> Autor Original: <%= mod.autor %>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Carrusel de Imágenes -->
+    <% if (mod.imagenes && mod.imagenes.length > 0) { %>
+      <div id="modCarousel" class="carousel slide" data-bs-ride="carousel">
+        <% if (mod.imagenes.length > 1) { %>
+          <div class="carousel-indicators">
+            <% mod.imagenes.forEach((img, index) => { %>
+              <button type="button" data-bs-target="#modCarousel" data-bs-slide-to="<%= index %>" class="<%= index === 0 ? 'active' : '' %>" aria-current="<%= index === 0 ? 'true' : 'false' %>"></button>
+            <% }) %>
+          </div>
+        <% } %>
+        
+        <div class="carousel-inner">
+          <% mod.imagenes.forEach((img, index) => { %>
+            <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+              <img src="<%= img %>" class="d-block w-100" alt="Imagen de <%= mod.nombre %>">
+            </div>
+          <% }) %>
+        </div>
+
+        <% if (mod.imagenes.length > 1) { %>
+          <button class="carousel-control-prev" type="button" data-bs-target="#modCarousel" data-bs-slide="prev" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#modCarousel" data-bs-slide="next" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        <% } %>
+      </div>
+    <% } else { %>
+      <!-- Placeholder si no hay imagen -->
+      <div class="carousel-inner d-flex align-items-center justify-content-center" style="aspect-ratio: 16/9;">
+        <div class="text-center" style="color: var(--mango-green);">
+          <i class="bi bi-controller" style="font-size: 5rem;"></i>
+          <h3 class="fw-bold mt-3">Sin imágenes</h3>
+        </div>
+      </div>
+    <% } %>
+
+    <!-- Descripción -->
+    <div class="mod-description">
+      <h4 class="fw-bold mb-3 border-bottom border-dark pb-2">Acerca del mod</h4>
+      <%= mod.descripcion || 'El usuario no proporcionó una descripción para este mod.' %>
+    </div>
+
+    <!-- Botón de Descarga -->
+    <div class="mt-4">
+      <% if (mod.url) { %>
+        <a href="<%= mod.url %>" target="_blank" rel="noopener noreferrer" class="download-btn">
+          <i class="bi bi-cloud-arrow-down-fill me-2"></i> DESCARGAR MOD
+        </a>
+      <% } else { %>
+        <button class="download-btn" disabled style="background-color: #9e9e9e; border-color: #757575; box-shadow: none; transform: none; cursor: not-allowed;">
+          <i class="bi bi-slash-circle me-2"></i> Enlace no disponible
+        </button>
+      <% } %>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
